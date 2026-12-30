@@ -1398,6 +1398,8 @@ Example response (`201 Created`):
 
 Files that cannot be accepted are listed in `rejected` (`UNSUPPORTED_FILE` or `INVALID_FILE_NAME`) while the others are stored. If no file can be accepted, the response is `400 UNSUPPORTED_FILE` with the list in `details.rejected`. A request without files, or one that is not `multipart/form-data`, returns `400 INVALID_REQUEST_BODY`.
 
+File names are read as UTF-8, as browsers and curl send them. A name that was not sent as UTF-8 (some older Windows command-line tools send their code page, CP1254 for Turkish) has lost its non-English letters, which arrive as `�` (U+FFFD), so it is refused with `INVALID_FILE_NAME` and a reason that says to rename the file or upload it with a tool that sends UTF-8 names. The name is not converted: getting the letters back would mean guessing the code page. A file stored under such a name before this check can still be deleted.
+
 ### `DELETE /v1/admin/collections/:collectionId/files/:fileName`
 
 Deletes one document and returns `204 No Content`. URL-encode the name (for example `my%20notes.md`). An unknown name returns `404 DOCUMENT_NOT_FOUND`.
