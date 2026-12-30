@@ -244,7 +244,7 @@ export function checkUploadName(original: string, options: { existing?: boolean 
       ok: false,
       code: "INVALID_FILE_NAME",
       reason:
-        "The file name has letters that could not be read (it was not sent as UTF-8). Rename the file, or upload it from the browser or with a tool that sends UTF-8 names, such as curl.",
+        "The file name has letters that could not be read (it was not sent as UTF-8). Rename the file, or upload it from the browser or with a tool that sends UTF-8 names.",
     };
   }
   if (Buffer.byteLength(name, "utf8") > MAX_NAME_BYTES) {

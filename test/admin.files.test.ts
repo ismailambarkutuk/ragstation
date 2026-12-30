@@ -462,7 +462,7 @@ describe("collection files API", () => {
     assert.deepEqual(mixedBody.uploaded.map((file: any) => file.name), ["ok.md"]);
     assert.deepEqual(mixedBody.rejected.map((file: any) => [file.name, file.code]), [[SOZLESME_GARBLED, "INVALID_FILE_NAME"]]);
 
-    // The same name sent as UTF-8, as browsers and curl do, is accepted with its Turkish letters.
+    // The same name sent as UTF-8, as browsers do, is accepted with its Turkish letters.
     const utf8 = await rawUpload([{ nameBytes: Buffer.from("Sözleşme.pdf", "utf8"), content: "x" }]);
     assert.equal(utf8.status, 201);
     assert.deepEqual((await listFiles(id)).files.map((file: any) => file.name).sort(), ["Sözleşme.pdf", "ok.md"]);
